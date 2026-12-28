@@ -1,0 +1,22 @@
+@font-face { font-family: Gabarito; src: url(/fonts/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --navy: #173a5e; --sky: #cfe3ee; --yolk: #ffc53d; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 18px/1.5 Gabarito, system-ui, sans-serif; color: var(--navy); background: var(--sky); --countersign-font: Gabarito, system-ui, sans-serif; }
+header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+.mark { font-weight: 800; font-size: 22px; margin: 0; }
+a { color: inherit; }
+.top { padding: 40px 0 56px; } h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1; font-weight: 800; max-width: 12ch; margin: 0 0 16px; letter-spacing: -.02em; }
+h2 { font-size: 30px; margin: 0 0 16px; } h3 { margin: 0; font-size: 22px; }
+section { margin-bottom: 56px; }
+#tables { list-style: none; padding: 0; margin: 0; border-top: 3px solid var(--navy); }
+#tables li { display: grid; grid-template-columns: 200px 1fr auto; gap: 24px; padding: 18px 0; border-bottom: 1px solid rgb(23 58 94 / .35); align-items: baseline; }
+#tables p { margin: 0; } .price { font-weight: 700; }
+.quote { background: var(--yolk); padding: 28px; } form { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+label { display: grid; gap: 4px; font-weight: 600; } .quote input { font: inherit; padding: 9px 12px; border: 2px solid var(--navy); background: #fff; color: inherit; }
+button.primary, button.plain { font: inherit; font-weight: 700; padding: 10px 20px; border: 2px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; } button.plain { background: none; color: var(--navy); }
+#agent-app { --ns-font: Gabarito, system-ui, sans-serif; --ns-primary: #173a5e; --ns-accent: #173a5e; --ns-bg: #fff; --ns-fg: #173a5e; --ns-msgbg: #e9f2f7; --ns-border: #a9c3d2; --ns-panelbg: #fff; --ns-muted: #49657d; }
+.confirm { border: 0; padding: 24px; max-width: 520px; color: var(--navy); font: inherit; } .confirm dt { font-weight: 700; } .confirm dd { margin: 0 0 8px; } .row { display: flex; gap: 10px; }
+footer { padding-block: 24px 48px; font-size: 16px; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+@media (max-width: 640px) { #tables li { grid-template-columns: 1fr; gap: 4px; } }

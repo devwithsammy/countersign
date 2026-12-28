@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countersign: set the terms before another site's agents get your message</title>
+<meta name="description" content="A consent sheet for the open agentic web. Black out what a partner doesn't need, strike what you don't agree to, sign, and check the receipt.">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/styles.css"><link rel="agent-manifest" href="/agent-manifest.json">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the desk</a>
+<header class="bar"><a class="mark" href="/">Countersign</a><nav aria-label="Page"><a href="#left-out">Why</a><a href="#receipts">Receipts</a><a href="#install">Add it to your site</a><a href="#assistant">Assistant</a></nav></header>
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1>Another site’s agents want your message. Set the terms first.</h1>
+      <p>On the agentic web, one site’s assistant can hand your request to another site’s agents, and they run right here in your browser. Countersign shows you their terms in plain words. You black out, strike and sign. Then it holds them to it.</p>
+      <p class="try">Try it twice: send the message as it is, then again with the budget blacked out. Compare the two prices.</p>
+    </div>
+    <div class="paper" id="desk">
+      <form id="ask">
+        <label class="field" for="message">Your message</label>
+        <textarea id="message" name="message" rows="7" maxlength="4000" required>Can you cater dinner for 40 people on 13 March 2027? It's a hackathon, so nothing fussy, and about ten of us are vegetarian. Please send a price with delivery. Our budget is $1,200. I'm Ada Obi, reach me at ada.obi@example.com or +234 803 555 0142.</textarea>
+        <fieldset>
+          <legend>Who should answer it?</legend>
+          <label class="pick"><input type="radio" name="partner" value="{{saltbox}}/saltbox_kitchen" checked><span><strong>Saltbox Kitchen</strong> A demo caterer on its own website</span></label>
+          <label class="pick"><input type="radio" name="partner" value="other"><span><strong>Another agentic site</strong> Any network address</span></label>
+          <input id="other" name="other" type="url" aria-label="Network address" placeholder="https://site.example/network_name" autocomplete="off" disabled>
+        </fieldset>
+        <p id="problem" role="alert"></p>
+        <button class="primary" type="submit" disabled>Show me their terms</button>
+        <p class="note">This reads their public files. Your message stays here until you sign. No AI key needed for the demo.</p>
+      </form>
+      <div id="stage" hidden></div>
+    </div>
+  </section>
+
+  <section class="out" id="left-out" aria-labelledby="out-h">
+    <h2 id="out-h">What the usual card leaves out</h2>
+    <div class="pair">
+      <figure>
+        <div class="standard" aria-label="The standard consent card for the same request">
+          <p><b>Contact saltbox_kitchen on your behalf?</b></p><p class="mono">{{saltboxHost}}</p>
+          <p><i>“Can you cater dinner for 40 people on 13 March 2027? It's a hackathon, so nothing fussy, and about ten of us are vegetarian. Please send a p”</i></p>
+          <p class="fake"><span>Allow</span><span>Always allow</span><span>Decline</span></p>
+        </div>
+        <figcaption>The reference runtime’s card for the same message. It shows the first 140 characters.</figcaption>
+      </figure>
+      <ul class="missing">
+        <li><strong>The rest of your message.</strong> Your budget, name, email and phone number come after the cut. They are sent anyway.</li>
+        <li><strong>The third website.</strong> Saltbox’s agents also contact {{crumbtrailHost}}. The runtime makes that call with no card at all.</li>
+        <li><strong>Any answer but yes or no.</strong> You can’t say yes to the quote and no to the rest.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hold" aria-labelledby="hold-h">
+    <h2 id="hold-h">How your terms hold</h2>
+    <dl>
+      <div><dt>You haven’t agreed to anything</dt><dd>No contact with the other site, not even to read its files.</dd></div>
+      <div><dt>You black out words</dt><dd>They are cut out, not hidden, before the text reaches the other site’s agents.</dd></div>
+      <div><dt>You strike a line</dt><dd>It is taken out of the copy of their network that runs here, so their agents never learn the option existed.</dd></div>
+      <div><dt>They change their files</dt><dd>What runs is the exact copy you read. Next time, the sheet shows what changed since you signed.</dd></div>
+      <div><dt>Something tries another address</dt><dd>The request is refused before it leaves, and the receipt says so.</dd></div>
+    </dl>
+  </section>
+
+  <section class="kept" id="receipts" aria-labelledby="kept-h">
+    <h2 id="kept-h">Your receipts</h2>
+    <p>Each one sets what you agreed next to what happened. They stay in this browser.</p>
+    <div id="kept"></div>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-h">
+    <h2 id="install-h">Add it to your agentic site</h2>
+    <p>If your site runs the challenge’s reference runtime, copy <a href="/countersign.js" download>countersign.js</a> next to your page and add one line. Your files, your agents and the runtime stay as they are.</p>
+    <pre id="snippet">&lt;script type="module" src="countersign.js" data-countersign&gt;&lt;/script&gt;</pre>
+    <button class="plain" id="copy" type="button">Copy the line</button>
+    <p>Host the file yourself. A script on your page can read a visitor’s AI key, so don’t load anyone’s from a server you don’t run, including ours.</p>
+    <p>Other sites’ agents can call this one too. The network address is <span class="addr">{{desk}}/countersign_desk</span>. It checks a message for private details and reviews network files, and contacts nobody to do it.</p>
+  </section>
+
+  <section class="ask-us" id="assistant" aria-labelledby="ask-h">
+    <h2 id="ask-h">Ask the desk’s assistant</h2>
+    <p>Two agents that read terms, check messages and pass requests on. They use your own AI key, and your chat goes to the provider you pick.</p>
+    <p id="assistant-status" role="status">Starting the assistant.</p>
+    <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">What a signature can’t do</h2>
+    <p>Countersign reads public files with fixed rules and controls requests made from this page. It can’t see what a partner does on its own servers, and it can’t prove who runs a site. Your own AI provider sees what you type here. And anything you leave in your message, the partner has.</p>
+  </section>
+</main>
+<footer><p>Open source, Apache 2.0. Built for the Open Agentic Web Challenge on its reference runtime. <a href="{{saltbox}}">Saltbox Kitchen</a> and <a href="{{crumbtrail}}">Crumbtrail</a> are made-up demo sites on their own addresses.</p></footer>
+</body></html>

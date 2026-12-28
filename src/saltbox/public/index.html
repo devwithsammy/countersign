@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltbox Kitchen: catering for 10 to 150</title>
+<meta name="description" content="A demo catering kitchen with its own agent network, callable by other agentic websites.">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/styles.css"><link rel="agent-manifest" href="/agent-manifest.json">
+<script type="module" src="/site.js"></script>
+</head>
+<body>
+<header><p class="mark">Saltbox Kitchen</p><a href="#assistant">Ask our assistant</a></header>
+<main>
+  <section class="top"><h1>Dinner for forty, carried to your door</h1><p>We cook three tables and deliver them hot. Any day but Monday.</p></section>
+  <section aria-labelledby="t"><h2 id="t">The three tables</h2><ul id="tables"></ul></section>
+  <section class="quote" aria-labelledby="q"><h2 id="q">Price your event</h2>
+    <form id="quote"><label>Guests <input name="guests" type="number" min="10" max="150" value="40" required></label><label>Date <input name="date" type="date"></label><button class="primary">Show prices</button></form>
+    <p id="result" role="status"></p><p id="held" role="status"></p></section>
+  <section id="assistant" aria-labelledby="a"><h2 id="a">Ask Saltbox</h2>
+    <p>It answers from the menu above and can hold a date once you confirm. Your messages go to the AI provider you choose.</p>
+    <p id="assistant-status" role="status">Starting the assistant.</p>
+    <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+</main>
+<footer><p>Saltbox Kitchen is made up. It is the partner site in the <a href="{{desk}}">Countersign</a> demo, so no food is cooked and nothing is charged. Its agents list a third site, <a href="{{crumbtrail}}">Crumbtrail</a>, on purpose.</p></footer>
+</body></html>

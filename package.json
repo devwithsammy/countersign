@@ -1,0 +1,27 @@
+{
+  "name": "countersign",
+  "version": "1.0.0",
+  "description": "A consent sheet for agents that visit from other websites. Black out what they don't need, strike what you don't agree to, sign, and check the receipt.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "npm run build && npm run serve",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test:browser": "npm run build && node --test --test-concurrency=1 \"tests/browser/*.test.ts\"",
+    "check": "npm run typecheck && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2"
+  }
+}
