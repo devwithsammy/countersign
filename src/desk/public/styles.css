@@ -38,7 +38,7 @@ button.primary, button.plain { font: inherit; font-weight: 700; padding: 12px 22
 button.primary:hover { background: #142f96; } button.primary:disabled { opacity: .5; cursor: default; }
 button.plain { background: none; color: var(--ink); border-color: var(--ink); }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
-.working { background: var(--canary); padding: 26px 24px 30px; } .working h2, .result h2 { font-size: 27px; margin-bottom: 8px; max-width: none; }
+.working { background: var(--canary); padding: 26px 24px 30px; min-height: min(68vh, 560px); } /* tall, so the page does not collapse between sheet and answer */ .working h2, .result h2 { font-size: 27px; margin-bottom: 8px; max-width: none; }
 .working p { margin: 0; }
 .result { padding: 24px 0 0; } .result > :not(countersign-receipt) { margin-inline: 24px; } .result .row { padding: 18px 0; margin: 0 24px; }
 .answer { font-size: 19px; white-space: pre-wrap; overflow-wrap: anywhere; } .result .note { margin-bottom: 18px; }

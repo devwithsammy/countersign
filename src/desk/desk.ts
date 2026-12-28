@@ -33,6 +33,9 @@ class Desk {
       if (custom) other.focus();
     };
     this.#form.addEventListener("change", (e) => { if ((e.target as HTMLInputElement).name === "partner") sync(); });
+    // Each step swaps the panel for a taller or shorter one, which would leave the visitor
+    // looking at the section below. Opening or closing a detail inside a panel is not a swap.
+    new MutationObserver(() => this.#keepInView()).observe(this.#stage, { childList: true });
     $("#ask button[type=submit]").removeAttribute("disabled");
   }
 
@@ -146,14 +149,19 @@ class Desk {
     const again = h("button", { type: "button", class: "primary", onclick: () => this.#showForm() }, "Ask again");
     this.#stage.replaceChildren(h("div", { class: "result" }, ...parts, h("div", { class: "row" }, again)));
     this.#stage.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
-    this.#stage.scrollIntoView({ block: "nearest" });
+  }
+
+  #keepInView(): void {
+    const paper = $("#desk");
+    const { top } = paper.getBoundingClientRect();
+    if (top < 0 || top > innerHeight / 2) paper.scrollIntoView({ block: "start", behavior: "instant" });
   }
 
   #showForm(): void {
     this.#stage.hidden = true;
     this.#stage.replaceChildren();
     this.#form.hidden = false;
-    $("#message").focus();
+    $("#message").focus({ preventScroll: true });
   }
 }
 

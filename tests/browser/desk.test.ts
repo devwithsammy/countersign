@@ -89,6 +89,26 @@ test("selected words can be blacked out", async () => {
   assert.match(await page.$eval("#stage >>> .receipt .message", (e) => e.textContent!), /2027\? \[withheld\], so/);
 });
 
+test("signing from the bottom of the sheet keeps the desk in view", async () => {
+  await page.setViewport({ width: 1280, height: 700 });
+  const top = () => page.$eval("#desk", (e) => Math.round(e.getBoundingClientRect().top));
+  const visible = (at: number): boolean => at >= 0 && at < 350;
+  await terms();
+  await page.$eval("#stage >>> button.do", (e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
+  assert.ok((await top()) < 0, "the sheet is taller than the window");
+  await page.click("#stage >>> button.do");
+  await page.waitForSelector("#stage .working");
+  const working = await top();
+  assert.ok(visible(working), `while it runs: ${working}`);
+  await page.waitForSelector("#stage .result");
+  const done = await top();
+  assert.ok(visible(done), `with the answer: ${done}`);
+  await page.$eval("#stage .result > .row button", (e) => e.scrollIntoView({ block: "end", behavior: "instant" }));
+  await page.click("#stage .result > .row button");
+  const again = await top();
+  assert.ok(visible(again), `back at the form: ${again}`);
+});
+
 test("not signing sends nothing", async () => {
   await terms();
   hits.length = 0;
