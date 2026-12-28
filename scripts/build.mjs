@@ -16,7 +16,8 @@ const LICENSE_NOTE = "/*! Countersign, Apache-2.0. Includes the HOCON parser of 
 
 async function site(name) {
   const out = join("sites", name);
-  await rm(out, { recursive: true, force: true });
+  // Clear the last build, but keep the folder's link to its Vercel project.
+  for (const old of await readdir(out).catch(() => [])) if (old !== ".vercel" && old !== ".gitignore") await rm(join(out, old), { recursive: true, force: true });
   await cp(join("src", name, "public"), out, { recursive: true });
   for (const file of await readdir(out, { recursive: true })) {
     if (/\.(html|css)$/.test(file)) await writeFile(join(out, file), fill(await readFile(join(out, file), "utf8")));

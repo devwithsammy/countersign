@@ -9,6 +9,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:live": "node scripts/build.mjs --live",
+    "deploy": "node scripts/deploy.mjs",
     "serve": "node scripts/serve.mjs",
     "dev": "npm run build && npm run serve",
     "typecheck": "tsc --noEmit",

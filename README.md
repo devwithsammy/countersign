@@ -19,7 +19,9 @@ Countersign replaces the card with a sheet you can mark up, like a paper contrac
 
 ![The sheet, with a budget and phone number blacked out and one line struck](docs/screenshots/2-terms.png)
 
-## Try it
+**Live demo:** <https://desk-green.vercel.app/>, with its partner [Saltbox Kitchen](https://saltbox-nu.vercel.app/) and the third site, [Crumbtrail](https://crumbtrail-pi.vercel.app/).
+
+## Run it yourself
 
 Needs Node.js 22.18 or newer.
 

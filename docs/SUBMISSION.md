@@ -4,47 +4,77 @@
 
 ## Still to do, by you
 
-- [ ] Publish the three sites and get `Result: PASS` ([DEPLOY.md](DEPLOY.md))
+- [ ] Run `npm run deploy`, then get `Result: PASS` on the live sites ([DEPLOY.md](DEPLOY.md))
 - [ ] Try the assistant and the desk with a real AI key
 - [ ] Push the code to a public GitHub repository
 - [ ] Record the video in your own voice, under 2 minutes, public on YouTube, no music
-- [ ] Retake the screenshots on the live site, so they show real addresses
 - [ ] Add the site to the official list with a pull request (row below)
 - [ ] Submit on Devpost, with the desk's address as the public URL
 
 ## Tagline
 
-Set the terms before another website's agents get your message.
+Approve one site and its agents can quietly contact another. Strike that line and they can't.
 
-## Description
+## Project story
 
-**The problem**
+### Inspiration
 
-On the open agentic web, one site's assistant can pass your request to another site's agents, which then run in your browser. Consent is what makes that acceptable. But look at what the standard consent card shows: a name, a host and the first 140 characters of your message. The partner gets all of it. If the partner's network lists a plain web address as a tool, the runtime calls that third site with no card at all. And you can only say yes or no.
+The Open Agentic Web spec treats trust and consent as first-class requirements: a site must ask you before its agents contact another site. I wanted to see what you actually agree to when you press Allow.
 
-Good tools already check whether a *site* looks trustworthy. We worked on the other half: what *you* agree to, and whether it was kept.
+So I read the reference runtime, and found three gaps:
 
-**What it does**
+- **The hidden third site.** A partner's network file can list a plain web address as a tool. The runtime calls it with no consent card at all. You approve one site, and its agents can quietly contact another.
+- **The cut-off message.** The card shows the first 140 characters of your request. The partner gets all of it.
+- **All or nothing.** You can say yes or no. You can't say "yes to the quote, no to the rest".
 
-Countersign turns consent into a contract you can mark up. Before anything is contacted, it asks to read the partner's public files. Then it shows who is asking, what its agents may do, which other sites they contact, and your message in full. You black out words, strike lines and sign. What you struck is removed from the copy of the network that runs. What you blacked out is gone from the text. Afterwards, a receipt sets what you agreed next to what happened.
+### What it does
 
-Try the demo twice. Ask a caterer for a price with your $1,200 budget in the message, and it suggests a $1,160 dinner. Black out the budget, and the same caterer suggests an $800 one. That is why consent needs a pen as well as a button.
+**Countersign turns consent into a contract you can mark up.** Before anything is contacted, it asks to read the partner's public files. Then it shows who is asking, every site its agents would contact, and your full message.
 
-**How we built it**
+1. **Black out** words you don't want to share.
+2. **Strike** any line you don't agree to, including that third site.
+3. **Sign.** The partner's agents run in your browser, held to your terms.
+4. **Check the receipt.** What you agreed sits next to what happened.
 
-TypeScript with no runtime dependencies, on the challenge's reference runtime, which we did not change. The library hands the runtime a reviewed, fingerprinted and narrowed copy of the partner's files, and refuses any request to an origin you didn't sign for. The demo spans three real origins and works without an AI key.
+Try the demo twice. Ask Saltbox Kitchen, a made-up caterer, to price dinner for 40 with your $1,200 budget in the message, and it suggests a **$1,160** dinner. Black out the budget, and the same caterer suggests one for **$800**. Strike the third site, and it gets no request, which you can confirm in your browser's network panel.
 
-**For other builders**
+The demo needs no AI key. The model's wording is scripted and labelled as practice. The three sites, prices, blocking and receipts are real.
 
-Any site on the reference runtime can add it with one script tag. Our tests do that to the challenge's own guesthouse example. Other sites' agents can also call Countersign to check a message for private details or to review a network's files.
+### How I built it
 
-**What we learned**
+Countersign is a TypeScript library with no dependencies, on the challenge's reference runtime, which I did not change. Everything runs in the browser.
 
-A consent screen that reads the partner's files has to contact the partner to do it, so there are two questions: may I look, and may I send. We also found that an address can hide behind a file's shorthand, so files must be filled in before they are reviewed.
+- **What you read is what runs.** The partner's files are read once and fingerprinted with SHA-256. The runtime gets that reviewed copy, so a site can't show one file and run another.
+- **Struck means absent.** A struck line is removed from the copy of the network that runs, so the partner's agents are never offered it.
+- **A second check on the way out.** While a partner runs, page requests to any site you didn't sign for are refused and written on the receipt.
+- **Fixed rules, not a model,** review the files, so a partner's text can't talk its way past them.
 
-**What's next**
+The demo is three static sites on three separate origins. Any site on the reference runtime can add Countersign by hosting one file and adding one line:
 
-Signed terms that a partner can acknowledge, and a short format for terms so any runtime can enforce them.
+```html
+<script type="module" src="countersign.js" data-countersign></script>
+```
+
+The tests do this to the challenge's own guesthouse example. Other sites' agents can also call Countersign to check a message for private details or review a network's files.
+
+### Challenges I ran into
+
+- **Consent has a chicken-and-egg problem.** To show you a partner's terms, the page must contact the partner. I split it into two questions: "may I read their files?" and "may I send your message?"
+- **Addresses can hide.** A network file can write an address as `"{x}"` and define it elsewhere. Countersign fills in the file the way the runtime does before reviewing it.
+- **Relative addresses point back at you.** `/api/something` in a partner's file goes to the site *you* are on, not theirs. Those lines start struck out.
+- **Holding the runtime to the terms without editing it.** I had to wrap its consent question, its partner loading and the page's requests, and fail closed when anything was unclear.
+
+### What I learned
+
+Consent isn't a button. It needs the whole message, every destination, a way to say "yes, but", and proof afterwards. I also learned that what you tell an agent changes what you get back: one number in a message moved the suggestion by $360.
+
+### Limits
+
+Countersign controls requests made from your page. It can't see what a partner does on its own servers, and it can't prove who runs a site. Private details are found by patterns, which can miss some, so you can also black out any words you select.
+
+### What's next
+
+A small shared format for signed terms, so any runtime can enforce them and a partner can acknowledge them.
 
 ## Video script (about 1 min 45 s)
 
@@ -67,5 +97,5 @@ Record the live desk in a browser, in your own voice. Clear the receipts first.
 Add to `docs/agentic_websites.md` in the agentic-web repository, with your live address:
 
 ```text
-|https://YOUR-DESK/|Countersign| Set the terms before another site's agents get your message: black out what they don't need, strike lines you don't agree to, sign, and get a receipt of what was agreed next to what happened. Adds to any reference-runtime site with one script tag. Demo needs no key. Callable by peers: its bridge checks messages for private details and reviews network files.| Cipher | [Link](https://YOUR-DESK/countersign_desk.network.json) |
+|https://desk-green.vercel.app/|Countersign| Set the terms before another site's agents get your message: black out what they don't need, strike lines you don't agree to, sign, and get a receipt of what was agreed next to what happened. Adds to any reference-runtime site with one script tag. Demo needs no key. Callable by peers: its bridge checks messages for private details and reviews network files.| Cipher | [Link](https://desk-green.vercel.app/countersign_desk.network.json) |
 ```
