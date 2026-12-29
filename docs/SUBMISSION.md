@@ -97,5 +97,5 @@ Record the live desk in a browser, in your own voice. Clear the receipts first.
 Add to `docs/agentic_websites.md` in the agentic-web repository, with your live address:
 
 ```text
-|https://desk-green.vercel.app/|Countersign| Set the terms before another site's agents get your message: black out what they don't need, strike lines you don't agree to, sign, and get a receipt of what was agreed next to what happened. Adds to any reference-runtime site with one script tag. Demo needs no key. Callable by peers: its bridge checks messages for private details and reviews network files.| Cipher | [Link](https://desk-green.vercel.app/countersign_desk.network.json) |
+|https://countersign-demo-1.vercel.app/|Countersign| Set the terms before another site's agents get your message: black out what they don't need, strike lines you don't agree to, sign, and get a receipt of what was agreed next to what happened. Adds to any reference-runtime site with one script tag. Demo needs no key. Callable by peers: its bridge checks messages for private details and reviews network files.| Cipher | [Link](https://countersign-demo-1.vercel.app/countersign_desk.network.json) |
 ```

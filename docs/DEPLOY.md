@@ -4,7 +4,7 @@ The demo needs three origins, so it is three static sites on Vercel. Any static 
 
 Live now:
 
-- Countersign: <https://desk-green.vercel.app/>
+- Countersign: <https://countersign-demo-1.vercel.app/>
 - Saltbox Kitchen: <https://saltbox-nu.vercel.app/>
 - Crumbtrail: <https://crumbtrail-pi.vercel.app/>
 
@@ -24,7 +24,7 @@ If an address changes, edit `origins.live.json` (no `/` at the end) and run the 
 2. Run the judges' checker from a copy of the agentic-web repository. A low-limit Otari key also tests one real model request:
 
    ```shell
-   CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://desk-green.vercel.app/
+   CONFORMANCE_OTARI_API_KEY=<key> node conformance/check_site.mjs https://countersign-demo-1.vercel.app/
    node conformance/check_site.mjs https://saltbox-nu.vercel.app/ --scripted-only
    ```
 
